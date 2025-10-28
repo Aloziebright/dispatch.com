@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispatch Rider Connect | Real-time Delivery Tracking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="dispatch.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span>DispatchRider Connect</span>
+                </div>
+                <div class="datetime" id="datetime">
+                    <!-- Date and time will be inserted by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Connect with Dispatch Riders Instantly</h1>
+            <p>Track your deliveries in real-time from pickup to destination with our reliable dispatch rider network</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="location-info">
+            <h2 class="location-title">
+                <i class="fas fa-map-marker-alt"></i>
+                Your Current Location
+            </h2>
+            <div class="location-data">
+                <div class="data-item">
+                    <div class="data-label">Coordinates</div>
+                    <div class="data-value">
+                        <span id="coordinates">Fetching...</span>
+                        <button class="copy-btn" data-target="coordinates">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="data-item">
+                    <div class="data-label">Address</div>
+                    <div class="data-value">
+                        <span id="address">Fetching...</span>
+                        <button class="copy-btn" data-target="address">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-shipping-fast"></i>
+                    Request a Dispatch Rider
+                </h2>
+                <form id="delivery-form">
+                    <div class="form-group">
+                        <label for="pickup">Pickup Location</label>
+                        <input type="text" id="pickup" placeholder="Enter pickup address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" placeholder="Enter destination address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="package-type">Package Type</label>
+                        <select id="package-type" required>
+                            <option value="">Select package type</option>
+                            <option value="document">Documents</option>
+                            <option value="small">Small Package</option>
+                            <option value="medium">Medium Package</option>
+                            <option value="large">Large Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Special Instructions</label>
+                        <textarea id="notes" rows="3" placeholder="Any special instructions for the rider"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-block">Find Available Riders</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">
+                    <i class="fas fa-map"></i>
+                    Available Riders Nearby
+                </h2>
+                <div id="map"></div>
+                <div class="riders-list" id="riders-list">
+                    <!-- Rider cards will be inserted by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <div class="tracking-section">
+            <div class="tracking-header">
+                <h2 class="card-title">
+                    <i class="fas fa-truck-loading"></i>
+                    Delivery Tracking
+                </h2>
+                <div id="tracking-id">Order #DRC-2847</div>
+            </div>
+            
+            <div class="tracking-steps">
+                <div class="tracking-step step-completed">
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="step-label">Order Placed</div>
+                </div>
+                <div class="tracking-step step-completed">
+                    <div class="step-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="step-label">Rider Assigned</div>
+                </div>
+                <div class="tracking-step step-active">
+                    <div class="step-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="step-label">On the Way</div>
+                </div>
+                <div class="tracking-step">
+                    <div class="step-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="step-label">Near Destination</div>
+                </div>
+                <div class="tracking-step">
+                    <div class="step-icon">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <div class="step-label">Delivered</div>
+                </div>
+            </div>
+            
+            <div id="map-tracking" style="height: 300px; border-radius: 12px;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">
+                    &copy; 2023 DispatchRider Connect. All rights reserved.
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="notification" id="notification">
+        Text copied to clipboard!
+    </div>
+
+    <script src="dispatch.js"></script>
+</body>
+</html>
